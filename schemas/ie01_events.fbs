@@ -3,7 +3,7 @@
 file_identifier "ie01";
 
 table IsisEvent01Message {
-    source_name : string (required);            // Field identifying the producer type, for example detector type
+    source_name : string (required);            // Field identifying the producer of this message.
     message_id : long;                          // Consecutive numbers, to detect missing or unordered messages
     reference_time : long;                      // Nanoseconds since Unix epoch (1 Jan 1970)
                                                 // If pulse times are available in the aquisition system, this field holds
@@ -14,14 +14,13 @@ table IsisEvent01Message {
                                                 // inclusive.
     num_messages_in_frame: uint;                // If this neutron frame was split into multiple flatbuffers messages,
                                                 // this holds the number of such messages.
-    reference_time_index : [int] (required);    // Index into the time_of_flight array for the start of the neutron events linked
-                                                // to the corresponding pulse/reference time.
-                                                // reference_time_index and reference_time are the same length.
+    vetos : uint = null;                        // Veto bitmask for this frame, if present
+    period_number : uint = null;                // Period number into which this pulse was collected, if present.
+    proton_charge : float = null;               // Proton charge for this frame (in uAh per frame), if present
     time_of_flight : [int];                     // Nanoseconds since reference_time
                                                 // An offset from the time stored in the `reference_time`.
                                                 // time_of_flight and pixel_id are the same (implied) length.
     pixel_id : [int];                           // Identifier that represents the voxel where an event has been detected.
-                                                // Can be empty even when events are sent if the pixel_id is implicit (e.g. single-pixel detector).
 }
 
 root_type IsisEvent01Message;
