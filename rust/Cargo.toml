@@ -10,4 +10,4 @@ repository = "https://github.com/isisComputingGroup/streaming-data-types"
 readme = "../README.md"
 
 [dependencies]
-flatbuffers = "25.12.19"
+flatbuffers = "26.12.11"
